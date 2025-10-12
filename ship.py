@@ -9,7 +9,7 @@ class Ship:
 
         #Load the screen image and get its rect
         self.image = pygame.image.load('images/ship.bmp')
-        self.rect = self.image.get_rect
+        self.rect = self.image.get_rect()
 
         #start each new ship at bottom centre of the screen
         self.rect.midbottom = self.screen_rect.midbottom
