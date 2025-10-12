@@ -1,6 +1,7 @@
 import pygame
 import sys
 from settings import Settings
+from ship import Ship
 
 class AlienInvasion:
     """Class for managing game behavior and assets"""
@@ -11,6 +12,7 @@ class AlienInvasion:
         self.screen = pygame.display.set_mode((self.settings.screen_width,self.settings.screen_height))
         self.clock = pygame.time.Clock()
         pygame.display.set_caption("Alien Invasion")
+        self.ship = Ship(self)
 
     def run_game(self):
         """Starting the main loop for the game"""
@@ -21,6 +23,7 @@ class AlienInvasion:
                     sys.exit()
             #Redraw the screen during each pass through the loop
             self.screen.fill(self.settings.bg_color)
+            self.ship.blitme()
             #Show most recently drawn screen
             pygame.display.flip()
             self.clock.tick(60)
